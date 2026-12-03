@@ -1,0 +1,78 @@
+WunderLanguage Materials License v1.0
+
+Copyright (c) 2026 John Frederick Crean, publishing as RamuneSoft
+("the Licensor"). WunderLanguage is a trademark of the Licensor.
+
+This license governs the materials published in this repository -
+documentation, engineering ledgers, evaluation data, and source-code
+samples (the "Materials"). It does not govern the WunderLanguage
+Software itself: the application and its engine source are closed and
+are licensed only under separate written terms.
+
+Purpose. The Licensor publishes the Materials to show the work behind
+WunderLanguage and to let others build simple live-translation tools
+from them, while reserving the communal language-learning field and
+the Software's full feature set as the Licensor's sole property.
+
+1. GRANT. Subject to the conditions below, the Licensor grants you a
+   worldwide, royalty-free, non-exclusive, non-transferable license
+   to use, study, modify, and redistribute the Materials, and to
+   create and share derivative works that incorporate them.
+
+2. PERMITTED FIELD - SIMPLE LIVE TRANSLATION. The Materials may be
+   used to build and share live-translation tools that provide simple
+   on-screen text translation: capturing a window, recognizing text
+   (OCR), translating it, and displaying the result, presented in
+   categories such as menus, decisions, and titles - without the
+   WunderLanguage Software's advanced features (the "bells and
+   whistles": for example the full stability machine, compounding
+   learning loops, populated per-game pack content, and dual-runtime
+   VRAM management; the published pack samples are neutral,
+   structure-only shells). A tool built under this license must not
+   be named WunderLanguage or RamuneSoft and must not suggest
+   endorsement by the Licensor.
+
+3. RESERVED RIGHTS - NOT LICENSED. All rights in the following are
+   reserved to the Licensor and excluded from Section 1:
+   a. Communal language learning. Any translation tool feature with
+      communal, social, shared, or collective learning
+      characteristics - shared sessions, community features, shared
+      progress, and the like - whether or not such features are
+      currently implemented in the Software. This field is solely the
+      Licensor's property.
+   b. CAT Translate materials. The Licensor's edits, refinements,
+      tuning, and configuration of CAT Translate are not licensed.
+      CAT Translate may be obtained from its original upstream source
+      if that source makes it available, but upstream availability
+      confers no rights in the Licensor's refinements, and no
+      provision of this license permits reproducing, extracting, or
+      deriving from them.
+   c. The Software. The WunderLanguage application and its engine
+      source - capture, OCR integration, translation pipeline,
+      stability machine, populated per-game pack content, and
+      binaries - are not part of the Materials.
+   d. Trademarks. The names WunderLanguage and RamuneSoft, and any
+      logos or other marks used with them, remain the Licensor's
+      trademarks. No trademark rights are granted. You may refer to
+      the Materials truthfully (for example, "based on the
+      WunderLanguage materials"), but you may not use the names or
+      marks in commerce, as part of a product name or branding, or to
+      suggest affiliation or endorsement.
+
+4. REDISTRIBUTION. When you redistribute the Materials or derivative
+   works containing them, you must: (i) retain this license and all
+   copyright and trademark notices; (ii) credit "John Frederick Crean
+   / RamuneSoft" with a link to https://www.ramunesoft.com; and
+   (iii) not sell the Materials themselves as a standalone product.
+
+5. TERMINATION. This license terminates automatically if you breach
+   it. Upon termination you must stop all use of the Materials.
+   Derivative works you created in compliance with this license
+   before the breach remain governed by Sections 2-4.
+
+6. DISCLAIMER. THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY
+   OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+   NON-INFRINGEMENT. IN NO EVENT SHALL THE LICENSOR BE LIABLE FOR ANY
+   CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THE
+   MATERIALS.
