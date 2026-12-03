@@ -3712,11 +3712,71 @@ root cause proven + 3 fixes, all verification green; KH3D ONBOARDED
   returns 404 to anonymous requests and private=True sizeKB=18894
   branch main when authenticated); showcase push created new branch
   main; private repo dry-run push "Everything up-to-date".
-- OPEN DECISIONS: (a) LICENSE - none yet; all-rights-reserved default
-  matches "no 1:1 copies", a formal license is the user's call;
-  (b) DOC SYNC CADENCE - ROADMAP/BOOKS/PERFORMANCE/SYNTHETIC are
-  copied into the showcase, so each future ledger batch needs a
-  re-copy + commit there (a small sync script can automate later).
+- OPEN DECISIONS (both RESOLVED same day - see next entry): (a)
+  LICENSE -> `revert license`; (b) DOC SYNC CADENCE -> `revert
+  sync-script`.
 - REVERT: `revert github-split` (delete the showcase repo, rename
   WunderLanguage-private back to WunderLanguage + set public, delete
   D:\Wunderlanguage-showcase).
+
+## 2026-12-03 - WunderLanguage Materials License v1.0 + showcase sync script (github-split follow-ups)
+
+- WHAT (user request): close github-split OPEN DECISIONS (a)+(b) -
+  a proper license (the user has trademarked the WunderLanguage IP)
+  and, if warranted, a sync script for the showcase docs cadence.
+- LICENSE IDENTITY (user-specified): published under the brand
+  RamuneSoft; the creator's online name is RamuneGaming; the legal
+  copyright holder is John Frederick Crean; WunderLanguage is a
+  trademark of the Licensor.
+- BOUNDARIES (user-specified, FEATURE-based): other people MAY
+  build simple live-translation tools from the published materials
+  (window capture -> OCR -> translate -> display, categories like
+  menus / decisions / titles, "without all the bells and
+  whistles"). They MAY NOT: (a) build translation tools with
+  communal / language-learning features - solely the Licensor's
+  property, whether or not the Software implements them yet;
+  (b) use the Licensor's CAT Translate refinements (upstream CAT
+  may be sourced separately, but "it'd be before my refinements");
+  (c) touch the Software / engine source (closed, separate terms);
+  (d) use the WunderLanguage / RamuneSoft names or marks.
+- ACTION: (1) `LICENSE` - "WunderLanguage Materials License v1.0",
+  scoped to the published Materials only (docs / ledgers / eval /
+  samples; the Software explicitly out of scope), 6 sections:
+  grant, permitted field, reserved rights, attribution (John
+  Frederick Crean / RamuneSoft + ramunesoft.com link), termination,
+  AS-IS disclaimer; (2) `sync_showcase.ps1` - copies LICENSE +
+  ROADMAP + BOOKS + PERFORMANCE + SYNTHETIC + design PDF +
+  collect_logs.ps1 + samples/*.cs engine -> showcase, refuses to
+  run on a dirty showcase, guards that showcase origin is the
+  PUBLIC repo (never ...-private.git), no-ops when identical,
+  else commits + pushes; README deliberately NOT synced
+  (showcase-specific); (3) engine-side `samples/` created - curated
+  structure-only snapshots, byte-identical to what was already
+  published, with a header warning NOT to refresh them from src/
+  after content fill (so declared per-game content can never leak
+  into the public repo); (4) showcase README "Source & license"
+  section now links the license (showcase 100bb6e).
+- PROOFS (all run BEFORE this commit): build 0 errors / 17
+  warnings; gate suite SUITE RESULT: ALL PASS (app.log snapshotted
+  first); engine samples byte-identical to showcase samples (3/3
+  SHA match); sync script run LIVE twice - run #1 change path
+  copied + committed + pushed LICENSE + ROADMAP.md (showcase
+  d08a641, remote verified = local), run #2 no-op path exit 0
+  ("already up to date"); LICENSE SHA256 byte-identical in both
+  repos (9AEA53F78264E97187643A48369A9099A4CAE30E8822EE1506FD6DFE4
+  68271B7).
+- BUG FOUND + FIXED IN-BATCH (same file, `revert sync-script`):
+  run #1's final status line threw PS5.1 NativeCommandError - git
+  push's stderr progress redirected via 2>&1 under
+  $ErrorActionPreference='Stop' terminates AFTER a successful push
+  (exit 1 despite green). Fixed: no stderr redirection,
+  `git push --quiet` + explicit $LASTEXITCODE checks. Run #2
+  exercised the fixed script green.
+- FLAGS (reported to user, not blockers): the license grants the
+  permitted field for ANY purpose - a functional boundary, not an
+  economic one (user specified features, not commerce; confirm or
+  add a noncommercial clause); not legal advice; (tm) -> (r) swap
+  if/when the trademark registration issues.
+- REVERT: `revert license` (delete LICENSE, restore showcase README
+  license section to the all-rights-reserved text) and `revert
+  sync-script` (delete sync_showcase.ps1 + engine samples/).
