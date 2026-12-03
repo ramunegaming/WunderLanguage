@@ -3675,3 +3675,48 @@ root cause proven + 3 fixes, all verification green; KH3D ONBOARDED
   the leg-1 corpus, CAT real-leg EN + budget-give-up branch,
   drag-release fade + edge/corner resize + drag-hitch exercise, first
   modern-fullscreen/DirectX capture test.
+
+## 2026-12-03 - GitHub split: engine private, review layer public (release-prep IP protection)
+
+- WHAT (user request): the project is complete enough to release as a
+  product - stop publishing complete code that enables a 1:1 copy, but
+  keep showing the extent of the work (resume value + openness).
+  Partial reuse to build something unique is fine; straight cloning is
+  not.
+- ANALYSIS BEFORE TOUCHING ANYTHING: the public repo carried 137
+  tracked files = the ENTIRE product (48 C# files / 26,932 lines +
+  ocr-service Python / eval data / 9 tools / docs layer: README +
+  ROADMAP 112KB + BOOKS 229KB + PERFORMANCE + SYNTHETIC + design PDF).
+  Secret scan CLEAN - no key material ever tracked (.deeplkey excluded
+  by design; all DeepL hits are code/docs mentions). Metadata: 0
+  forks / 0 stars / 0 watchers (nothing to migrate), no license (= 
+  all rights reserved by default), local .git = 3.0 GB of history -
+  reason enough to never rewrite it.
+- ACTION (all reversible; ZERO history rewrite, ZERO deletions):
+  (1) existing repo renamed -> `WunderLanguage-private` AND set
+  private in ONE authenticated API PATCH (credential read via git
+  credential manager, never printed); (2) new public repo
+  `ramunegaming/WunderLanguage` - the SAME URL the website/resume
+  links already use - as a SINGLE squashed commit (9b6f64a, 31 files):
+  rewritten README (overview + architecture diagram + by-the-numbers
+  table + explicit "engine source is private" boundary), ROADMAP,
+  BOOKS, PERFORMANCE, SYNTHETIC, design handover PDF, eval/ truth set,
+  collect_logs.ps1, samples/ (IPack contract + PackRegistry routing +
+  Persona4Pack structure-only skeleton = ~400 lines proving real
+  engineering, useless for cloning); (3) local wiring: main repo
+  origin -> WunderLanguage-private.git, new working dir
+  D:\Wunderlanguage-showcase with origin = the public repo.
+- PROOFS: showcase git ls-files = exactly the 31 curated files with
+  zero matches for ^src/ ^ocr-service/ ^tools/; API visibility checks
+  green both ways (public repo readable anonymously, private repo
+  returns 404 to anonymous requests and private=True sizeKB=18894
+  branch main when authenticated); showcase push created new branch
+  main; private repo dry-run push "Everything up-to-date".
+- OPEN DECISIONS: (a) LICENSE - none yet; all-rights-reserved default
+  matches "no 1:1 copies", a formal license is the user's call;
+  (b) DOC SYNC CADENCE - ROADMAP/BOOKS/PERFORMANCE/SYNTHETIC are
+  copied into the showcase, so each future ledger batch needs a
+  re-copy + commit there (a small sync script can automate later).
+- REVERT: `revert github-split` (delete the showcase repo, rename
+  WunderLanguage-private back to WunderLanguage + set public, delete
+  D:\Wunderlanguage-showcase).
