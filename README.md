@@ -74,4 +74,6 @@ Active development. See [`ROADMAP.md`](ROADMAP.md) for the milestone tracker and
 
 ## Source & license
 
-The engine source is closed; this repository intentionally carries the docs, ledgers, eval set, and representative samples only. No license file yet — treat everything here as all rights reserved; reuse beyond reading is by arrangement (contact via the website).
+The engine source is closed; this repository intentionally carries the docs, ledgers, eval set, and representative samples only.
+
+Published materials are licensed under the [WunderLanguage Materials License v1.0](LICENSE): you may study them and build **simple live-translation tools** on them — capture → OCR → translate → display, in categories like menus, decisions, titles, without the full feature set — with attribution. Reserved solely for us: **communal language-learning features** (present or future), our **CAT Translate refinements**, the full WunderLanguage software, and the WunderLanguage / RamuneSoft names and marks. Copyright © 2026 John Frederick Crean, published by RamuneSoft.
